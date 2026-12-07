@@ -64,8 +64,8 @@ function PublicKycVerifyPage() {
       <div className="auth-card">
         <h2>Verify {otpType === "AADHAAR" ? "Aadhaar" : "PAN"} OTP</h2>
         <p className="small-note">
-          Use the link from your email (it loads this page). Enter the OTP from the same message, then your document details below.
-          details below.
+          Use the link from your email (it loads this page). Enter the OTP from the same message, then your
+          document details below.
         </p>
         {error ? (
           <p className="error-text error-banner" role="alert">

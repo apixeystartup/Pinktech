@@ -14,6 +14,7 @@ import "../../../styles/doctors.css";
 // Wireframe alignment layer (light theme) — loaded after doctors.css so its
 // page-scoped rules win; wireframe.css still loads after everything.
 import "../../../styles/wf-doctors.css";
+import "../../../styles/pk-doctors.css";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },

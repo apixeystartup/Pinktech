@@ -4,6 +4,7 @@ import ModulePage from "../../../components/common/ModulePage";
 import DataTable from "../../../components/common/DataTable";
 import { getErrorMessage } from "../../../lib/error";
 import { useToast } from "../../../components/common/ToastProvider";
+import "../../../styles/pk-admin.css";
 import useAuth from "../../../hooks/useAuth";
 
 function formatCollected(row) {
@@ -20,38 +21,6 @@ function formatCollected(row) {
   }
   return parts.length ? parts.join(" · ") : "—";
 }
-
-const cardStyle = {
-  background: "#fff",
-  border: "1px solid #e2e8f0",
-  borderRadius: 8,
-  padding: 20,
-  marginBottom: 20,
-};
-
-const labelStyle = {
-  display: "block",
-  fontSize: 13,
-  fontWeight: 500,
-  color: "#374151",
-  marginBottom: 4,
-};
-
-const inputStyle = {
-  width: "100%",
-  padding: "8px 12px",
-  fontSize: 14,
-  border: "1px solid #d1d5db",
-  borderRadius: 6,
-  outline: "none",
-  boxSizing: "border-box",
-};
-
-const rowStyle = {
-  display: "flex",
-  gap: 12,
-  marginBottom: 12,
-};
 
 function KycPage() {
   const { showToast } = useToast();
@@ -202,15 +171,15 @@ function KycPage() {
       description="Create external users and send Aadhaar or PAN OTP links. They enter document details on the public verification page after opening the email link."
     >
 
-      <div style={cardStyle}>
-        <h3 style={{ margin: "0 0 4px", fontSize: 16, fontWeight: 600 }}>Create External User</h3>
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#6b7280" }}>Add a customer or vendor who needs KYC verification.</p>
+      <div className="pk-panel">
+        <h3 className="pk-panel-title">Create External User</h3>
+        <p className="pk-panel-sub">Add a customer or vendor who needs KYC verification.</p>
         <form onSubmit={createExternalUser}>
-          <div style={rowStyle}>
+          <div className="pk-row">
             <div style={{ flex: 1 }}>
-              <label style={labelStyle}>Type</label>
+              <label className="pk-label">Type</label>
               <select
-                style={inputStyle}
+                className="pk-input"
                 value={newExternalUser.type}
                 onChange={(e) => setNewExternalUser((p) => ({ ...p, type: e.target.value }))}
                 required
@@ -222,9 +191,9 @@ function KycPage() {
               </select>
             </div>
             <div style={{ flex: 2 }}>
-              <label style={labelStyle}>Name</label>
+              <label className="pk-label">Name</label>
               <input
-                style={inputStyle}
+                className="pk-input"
                 placeholder="Full name"
                 value={newExternalUser.name}
                 onChange={(e) => setNewExternalUser((p) => ({ ...p, name: e.target.value }))}
@@ -232,11 +201,11 @@ function KycPage() {
               />
             </div>
           </div>
-          <div style={rowStyle}>
+          <div className="pk-row">
             <div style={{ flex: 1 }}>
-              <label style={labelStyle}>Email</label>
+              <label className="pk-label">Email</label>
               <input
-                style={inputStyle}
+                className="pk-input"
                 type="email"
                 placeholder="user@example.com"
                 value={newExternalUser.email}
@@ -245,9 +214,9 @@ function KycPage() {
               />
             </div>
             <div style={{ flex: 1 }}>
-              <label style={labelStyle}>Phone (optional)</label>
+              <label className="pk-label">Phone (optional)</label>
               <input
-                style={inputStyle}
+                className="pk-input"
                 placeholder="+91 98765 43210"
                 value={newExternalUser.phone}
                 onChange={(e) => setNewExternalUser((p) => ({ ...p, phone: e.target.value }))}
@@ -297,15 +266,15 @@ function KycPage() {
         rows={externalUsers}
       />
 
-      <div style={cardStyle}>
-        <h3 style={{ margin: "0 0 4px", fontSize: 16, fontWeight: 600 }}>Send OTP Link</h3>
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#6b7280" }}>Select a user and send them an Aadhaar or PAN verification link via email.</p>
+      <div className="pk-panel">
+        <h3 className="pk-panel-title">Send OTP Link</h3>
+        <p className="pk-panel-sub">Select a user and send them an Aadhaar or PAN verification link via email.</p>
         <form onSubmit={initiate}>
-          <div style={rowStyle}>
+          <div className="pk-row">
             <div style={{ flex: 2 }}>
-              <label style={labelStyle}>External User</label>
+              <label className="pk-label">External User</label>
               <select
-                style={inputStyle}
+                className="pk-input"
                 value={initForm.refId}
                 onChange={(e) => setInitForm((p) => ({ ...p, refId: e.target.value }))}
                 required
@@ -319,9 +288,9 @@ function KycPage() {
               </select>
             </div>
             <div style={{ flex: 1 }}>
-              <label style={labelStyle}>Verification Type</label>
+              <label className="pk-label">Verification Type</label>
               <select
-                style={inputStyle}
+                className="pk-input"
                 value={initForm.otpType}
                 onChange={(e) => setInitForm((p) => ({ ...p, otpType: e.target.value }))}
                 required

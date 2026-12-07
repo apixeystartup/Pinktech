@@ -15,6 +15,7 @@ import "../../../styles/doctors.css";
 // Wireframe alignment layer (light theme) — loaded after doctors.css so its
 // page-scoped rules win; wireframe.css still loads after everything.
 import "../../../styles/wf-doctors.css";
+import "../../../styles/pk-doctors.css";
 
 function fmtDate(value) {
   if (!value) return null;
@@ -42,7 +43,14 @@ function initials(name = "") {
 
 function Badge({ item }) {
   if (!item) return null;
-  return <span className={`doc-badge doc-badge--${item.tone || "muted"}`}>{item.label}</span>;
+  return (
+    <span
+      className={`doc-badge doc-badge--${item.tone || "muted"}`}
+      data-label={String(item.label || "").toLowerCase()}
+    >
+      {item.label}
+    </span>
+  );
 }
 
 function ProfileIcon({ name, size = 16 }) {

@@ -9,6 +9,7 @@ import useAuth from "../hooks/useAuth";
 import api from "../lib/api";
 import { getErrorMessage } from "../lib/error";
 import "../styles/wf-org.css";
+import "../styles/pk-org.css";
 
 // ─── Helpers ───────────────────────────────────────────────
 
@@ -676,7 +677,7 @@ function TreeLi({ node, onSelect }) {
               {node.hq && <span className="tag">{node.hq}</span>}
               {node.is_vacant && <span className="tag vacant">Vacant</span>}
               {node.added_manually && <span className="tag reports">Added</span>}
-              {hasChildren && <span className="tag reports reports-count">{node.children.length} reports · {node.total_descendants} total</span>}
+              {hasChildren && <span className="tag reports reports-count">{node.children.length} {node.children.length === 1 ? "report" : "reports"} · {node.total_descendants} total</span>}
               {node.external_manager && <span className="tag ext">External boss</span>}
             </div>
           </div>

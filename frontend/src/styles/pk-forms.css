@@ -1,0 +1,264 @@
+/* ======================================================================== *
+ * Forms (templates + builder) — Pink design system layer.                   *
+ * Loaded after schema-forms.css / wf-forms.css.                            *
+ * ======================================================================== */
+
+/* ------------------------------------------------ section heads + grid */
+html[data-theme="light"] body .app-shell .schema-forms .wfSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 18px;
+}
+html[data-theme="light"] body .app-shell .schema-forms .wfSectionHead h2 {
+  margin: 0;
+  color: var(--pk-ink);
+  font: 600 22px / 1.2 var(--pk-font);
+  letter-spacing: -0.02em;
+}
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfSignGrid, .schema-forms-module-grid, .wfGrid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------- buttons */
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBtn, .ioButton, .ghostBtn, .dangerBtn, .miniBtn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--pk-line-strong);
+  border-radius: var(--pk-r-pill);
+  background: #fff;
+  background-image: none;
+  color: var(--pk-ink);
+  font: 600 13px / 1 var(--pk-font);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color var(--pk-fast) var(--pk-ease), border-color var(--pk-fast) var(--pk-ease),
+    color var(--pk-fast) var(--pk-ease), transform var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBtn, .ioButton, .ghostBtn, .miniBtn):hover:not(:disabled) {
+  border-color: var(--pk-ink);
+  background: #fff;
+}
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBtn, .ioButton, .ghostBtn, .dangerBtn):active:not(:disabled) { transform: scale(0.97); }
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBtn, .ioButton, .ghostBtn, .dangerBtn):disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* "Khaki" was the old primary-ish action: it becomes the charcoal button. */
+html[data-theme="light"] body .app-shell .schema-forms .wfBtn--khaki {
+  border-color: var(--pk-night);
+  background: var(--pk-night);
+  color: var(--pk-night-ink);
+}
+html[data-theme="light"] body .app-shell .schema-forms .wfBtn--khaki:hover:not(:disabled) { background: #000; border-color: #000; }
+html[data-theme="light"] body .app-shell .schema-forms .wfSectionHead .wfBtn--khaki {
+  min-height: 40px;
+  padding: 0 18px;
+  border-color: transparent;
+  background: var(--pk-accent);
+  color: var(--pk-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.07);
+}
+html[data-theme="light"] body .app-shell .schema-forms .wfSectionHead .wfBtn--khaki:hover:not(:disabled) { background: var(--pk-accent-strong); }
+html[data-theme="light"] body .app-shell .schema-forms .wfBtn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pk-ink-3);
+}
+html[data-theme="light"] body .app-shell .schema-forms .wfBtn--ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--pk-danger-soft);
+  color: var(--pk-danger);
+}
+html[data-theme="light"] body .app-shell .schema-forms .dangerBtn {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pk-danger);
+}
+html[data-theme="light"] body .app-shell .schema-forms .dangerBtn:hover:not(:disabled) { background: var(--pk-danger-soft); }
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBtn--sm, .ioButton--sm, .miniBtn) { min-height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+/* ---------------------------------------------------------------- badges */
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBadge, .schema-forms-module-card__badge) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--pk-r-pill);
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink-2);
+  font: 700 11px / 1 var(--pk-font);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+html[data-theme="light"] body .app-shell .schema-forms :is(.wfBadge, .schema-forms-module-card__badge)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pk-ink-4);
+}
+html[data-theme="light"] body .app-shell .schema-forms :is(.schema-forms-module-card__badge--live, .wfBadge--live) {
+  background: var(--pk-success-soft);
+  color: var(--pk-success);
+}
+html[data-theme="light"] body .app-shell .schema-forms :is(.schema-forms-module-card__badge--live, .wfBadge--live)::before { background: var(--pk-success); }
+
+/* ---------------------------------------------- agreement template cards */
+html[data-theme="light"] body .app-shell .schema-forms .signCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-xl);
+  background: rgba(251, 249, 244, 0.9);
+  box-shadow: var(--pk-shadow-md);
+  transition: transform var(--pk-med) var(--pk-ease), box-shadow var(--pk-med) var(--pk-ease);
+  animation: pk-rise 480ms var(--pk-ease) backwards;
+}
+html[data-theme="light"] body .app-shell .schema-forms .signCard:hover { transform: translateY(-4px); box-shadow: var(--pk-shadow-lg); }
+html[data-theme="light"] body .app-shell .schema-forms .signCard__thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 132px;
+  border: 0;
+  background:
+    radial-gradient(160px 90px at 80% 120%, rgba(255, 217, 90, 0.35), transparent 70%),
+    linear-gradient(160deg, #2b2a27, #3b3a36);
+}
+html[data-theme="light"] body .app-shell .schema-forms .signCard__thumbDoc {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 66px;
+  border: 0;
+  border-radius: 10px;
+  background: #fbf8f1;
+  color: var(--pk-ink-2);
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.6);
+  transform: rotate(-4deg);
+  transition: transform var(--pk-med) var(--pk-ease);
+}
+html[data-theme="light"] body .app-shell .schema-forms .signCard:hover .signCard__thumbDoc { transform: rotate(0deg) translateY(-3px); }
+html[data-theme="light"] body .app-shell .schema-forms .signCard__thumbCount {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 26px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--pk-r-pill);
+  background: var(--pk-accent);
+  color: var(--pk-ink);
+  font: 800 11px / 1 var(--pk-font);
+  text-align: center;
+}
+html[data-theme="light"] body .app-shell .schema-forms .signCard__body { padding: 18px 20px 6px; }
+html[data-theme="light"] body .app-shell .schema-forms .signCard__titleRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+html[data-theme="light"] body .app-shell .schema-forms .signCard__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--pk-ink);
+  font: 700 16px / 1.3 var(--pk-font);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme="light"] body .app-shell .schema-forms .signCard__meta {
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--pk-ink-2);
+  font: 500 13px / 1.4 var(--pk-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme="light"] body .app-shell .schema-forms .signCard__meta--sub { margin-top: 2px; color: var(--pk-ink-3); font-size: 12.5px; }
+html[data-theme="light"] body .app-shell .schema-forms .signCard__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 20px 18px;
+}
+
+/* ------------------------------------------------------ builder form cards */
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-xl);
+  background: rgba(251, 249, 244, 0.9);
+  box-shadow: var(--pk-shadow-md);
+  transition: transform var(--pk-med) var(--pk-ease), box-shadow var(--pk-med) var(--pk-ease);
+  animation: pk-rise 480ms var(--pk-ease) backwards;
+}
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card:hover { transform: translateY(-4px); box-shadow: var(--pk-shadow-lg); }
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card--active { border-color: rgba(246, 201, 53, 0.55); }
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__title {
+  margin: 0;
+  color: var(--pk-ink);
+  font: 700 18px / 1.25 var(--pk-font);
+  letter-spacing: -0.015em;
+}
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__meta {
+  margin: 10px 0 0;
+  color: var(--pk-ink-3);
+  font: 500 13px / 1.4 var(--pk-font);
+}
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__meta code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink-2);
+  font: 600 11.5px / 1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* The public link: one line, ellipsised, in a soft well. */
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__url {
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  overflow: hidden;
+  border-radius: var(--pk-r-sm);
+  background: #fff;
+  color: var(--pk-ink-3);
+  font: 500 12px / 1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--pk-line);
+}
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+html[data-theme="light"] body .app-shell .schema-forms .schema-forms-module-card__actions .dangerBtn { margin-left: auto; }
+
+/* Empty states */
+html[data-theme="light"] body .app-shell .schema-forms .wfEmpty,
+html[data-theme="light"] body .app-shell .schema-forms .wfCard {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-xl);
+  background: rgba(251, 249, 244, 0.85);
+  box-shadow: var(--pk-shadow-md);
+}

@@ -212,6 +212,23 @@ function AppLayout() {
           <span className="wf-mobile-title" aria-hidden="true">{mobileTitle}</span>
         </div>
 
+        <nav className="pk-nav" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const active = isActivePath(pathname, item.to);
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end
+                aria-current={active ? "page" : undefined}
+                className={`pk-nav-link${active ? " is-active" : ""}`}
+              >
+                {item.label}
+              </NavLink>
+            );
+          })}
+        </nav>
+
         <div className="topbar-actions">
           <Link
             className={`inbox-bell${notificationUnreadCount && auditErrorCount ? " is-split" : notificationUnreadCount ? " is-notification" : auditErrorCount ? " is-error" : ""}`}

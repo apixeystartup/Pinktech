@@ -11,6 +11,7 @@ import "../../../styles/schema-forms.css";
 // Page-scoped redesign styles — imported last so they win ties against the
 // module's other stylesheets (wireframe.css still loads after everything).
 import "../../../styles/wf-forms.css";
+import "../../../styles/pk-forms.css";
 
 const EMPTY_ORG = { name: "", code: "", email: "", phone: "", address: "", registrationNumber: "", signature: "", stamp: "" };
 

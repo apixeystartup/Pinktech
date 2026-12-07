@@ -489,7 +489,7 @@ function SchemaFormsBuilder({ org, toolbar, openModuleId }) {
           <div className="wf-builderTitle">
             <h1>{editing ? "Edit form builder" : "Form Builder"}</h1>
             {editing ? (
-              <span className="wfBadge">{builderState.isPublished ? "Published" : "Draft"}</span>
+              <span className={`wfBadge${builderState.isPublished ? " wfBadge--live" : ""}`}>{builderState.isPublished ? "Published" : "Draft"}</span>
             ) : null}
           </div>
           {editing ? null : (

@@ -64,30 +64,37 @@ function LoginPage() {
   const lockCountdown = `${Math.floor(secondsRemaining / 60)}:${String(secondsRemaining % 60).padStart(2, "0")}`;
 
   return (
-    <div className="taste-login">
-      <section className="taste-login-story">
-        <Link className="taste-login-brand" to="/">
-          <span className="taste-login-brand-mark" aria-hidden="true">P</span>
+    <div className="pk-auth">
+      <section className="pk-auth-story" aria-hidden="true">
+        <div className="pk-auth-story-glow" />
+        <Link className="pk-auth-brand" to="/" tabIndex={-1}>
+          <span className="pk-brand-mark">P</span>
           <span>Pinktech</span>
         </Link>
-        <div className="taste-login-story-copy">
-          <h2>Work moves<br />forward.</h2>
-          <p>
-            Pick up where your team left off, with profiles, documents, and signatures in one
-            connected workspace.
-          </p>
-          <span className="taste-login-note">Agreements, in context.</span>
+        <div className="pk-auth-headline">
+          <span className="pk-auth-line pk-auth-line--bold">One platform</span>
+          <span className="pk-auth-line pk-auth-line--light">for every</span>
+          <span className="pk-auth-line pk-auth-line--accent">form, doctor</span>
+          <span className="pk-auth-line pk-auth-line--accent">&amp; signature</span>
         </div>
-        <div className="taste-login-story-note">
-          <span aria-hidden="true">↗</span>
-          <span>A clearer path from intake to signature.</span>
+        <ul className="pk-auth-points">
+          <li><span>01</span>Profiles, documents and KYC in one place</li>
+          <li><span>02</span>Forms that route themselves to the right person</li>
+          <li><span>03</span>Signatures collected without the chasing</li>
+        </ul>
+        <div className="pk-auth-powered">
+          <small>Powered by</small>
+          <strong><em>Pink</em>Tech</strong>
         </div>
       </section>
-      <section className="taste-login-panel" aria-labelledby="login-heading">
-        <Link className="taste-login-back" to="/">Back to Pinktech <span aria-hidden="true">↗</span></Link>
-        <form className="auth-card" onSubmit={handleSubmit}>
-          <h1 id="login-heading">Welcome back.</h1>
-          <p>Sign in with your invite credentials to access your tenant workspace.</p>
+      <section className="pk-auth-panel" aria-labelledby="login-heading">
+        <Link className="pk-auth-back" to="/">
+          <span aria-hidden="true">←</span> Back to Pinktech
+        </Link>
+        <form className="auth-card pk-auth-card" onSubmit={handleSubmit}>
+          <span className="pk-brand-mark pk-brand-mark--lg" aria-hidden="true">P</span>
+          <h1 id="login-heading">Welcome back</h1>
+          <p className="pk-auth-sub">Sign in with your invite credentials to open your workspace.</p>
 
           <label htmlFor="email">Email</label>
           <input
@@ -149,14 +156,16 @@ function LoginPage() {
             </div>
           ) : null}
 
-          <button type="submit" className="btn-primary" disabled={isLoading}>
-            {isLoading ? "Signing in..." : "Sign in"}
-          </button>
-          <div className="auth-links">
+          <div className="auth-links pk-auth-row">
             <Link to="/forgot-password">Forgot password?</Link>
           </div>
+          <button type="submit" className="btn-primary pk-btn-block" disabled={isLoading}>
+            {isLoading ? <span className="pk-spinner" aria-hidden="true" /> : null}
+            {isLoading ? "Signing in…" : "Sign in"}
+          </button>
+          <p className="pk-auth-legal">Authorised access only. Activity is logged for your organisation.</p>
         </form>
-        <div className="taste-login-foot">© {new Date().getFullYear()} Pinktech</div>
+        <div className="pk-auth-foot">© {new Date().getFullYear()} Pinktech</div>
       </section>
     </div>
   );

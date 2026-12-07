@@ -1,0 +1,269 @@
+/* ======================================================================== *
+ * Organization — Pink design system layer (after wf-org.css).               *
+ * ======================================================================== */
+
+/* Tenant name next to the page title becomes a soft chip */
+html[data-theme="light"] body .app-shell .module-title-tenant {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 14px;
+  padding: 6px 12px;
+  border-radius: var(--pk-r-pill);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--pk-ink-2);
+  font: 600 13px / 1 var(--pk-font);
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+
+html[data-theme="light"] body .org-page .org-explorer-shell { min-height: 0 !important; background: transparent; }
+html[data-theme="light"] body .org-page .org-explorer-main { padding: 0 !important; max-width: none; }
+
+/* Toolbar (Upload xlsx / Reload) */
+html[data-theme="light"] body .org-page .org-explorer-header {
+  justify-content: flex-end;
+  margin: -12px 0 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+html[data-theme="light"] body .org-page :is(.org-btn-primary, .org-btn-secondary) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--pk-r-pill);
+  font: 700 13.5px / 1 var(--pk-font);
+  cursor: pointer;
+  transition: background-color var(--pk-fast) var(--pk-ease), transform var(--pk-fast) var(--pk-ease), border-color var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .org-page .org-btn-primary {
+  border: 0;
+  background: var(--pk-night);
+  color: var(--pk-night-ink);
+}
+html[data-theme="light"] body .org-page .org-btn-primary:hover:not(:disabled) { background: #000; transform: translateY(-1px); }
+html[data-theme="light"] body .org-page .org-btn-secondary {
+  border: 1px solid var(--pk-line-strong);
+  background: #fff;
+  color: var(--pk-ink);
+}
+html[data-theme="light"] body .org-page .org-btn-secondary:hover:not(:disabled) { border-color: var(--pk-ink); }
+
+/* Panels: directory, tree, role panel */
+html[data-theme="light"] body .org-page :is(.org-directory, .org-canvas, .org-role-panel, .org-wf-empty) {
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: var(--pk-r-xl) !important;
+  background: rgba(251, 249, 244, 0.85) !important;
+  box-shadow: var(--pk-shadow-md) !important;
+  overflow: hidden;
+}
+html[data-theme="light"] body .org-page :is(.org-directory, .org-canvas, .org-role-panel) > header,
+html[data-theme="light"] body .org-page :is(.org-directory, .org-canvas, .org-role-panel) > div:first-child {
+  border-color: var(--pk-line) !important;
+}
+html[data-theme="light"] body .org-page :is(.org-directory, .org-canvas, .org-role-panel) :is(h2, h3) {
+  color: var(--pk-ink);
+  font: 600 20px / 1.2 var(--pk-font);
+  letter-spacing: -0.02em;
+}
+html[data-theme="light"] body .org-page .org-wf-filters { border-color: var(--pk-line) !important; }
+html[data-theme="light"] body .org-page .org-wf-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pk-ink-2);
+  font: 600 13px / 1 var(--pk-font);
+}
+html[data-theme="light"] body .org-page .org-wf-clear {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--pk-r-pill);
+  background: transparent;
+  color: var(--pk-ink-2) !important;
+  font: 700 12.5px / 1 var(--pk-font);
+  cursor: pointer;
+}
+html[data-theme="light"] body .org-page .org-wf-clear:hover { background: rgba(31, 30, 27, 0.06); color: var(--pk-ink) !important; }
+
+/* ------------------------------------------------------------- org tree */
+html[data-theme="light"] body .org-page .org-tree-view { padding: 24px 28px 32px !important; }
+html[data-theme="light"] body .org-page .org-tree-list { position: relative; }
+html[data-theme="light"] body .org-page .org-tree-list li { position: relative; }
+html[data-theme="light"] body .org-page .org-tree-list ul {
+  margin-left: 28px;
+  padding-left: 24px;
+  border-left: 1.5px dashed rgba(31, 30, 27, 0.16);
+}
+
+html[data-theme="light"] body .org-page .tree-node {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 10px 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--pk-r-lg);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(31, 30, 27, 0.05), 0 8px 18px -14px rgba(31, 30, 27, 0.3);
+  transition: transform var(--pk-fast) var(--pk-ease), box-shadow var(--pk-fast) var(--pk-ease), border-color var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .org-page .tree-node:hover {
+  border-color: rgba(246, 201, 53, 0.6);
+  box-shadow: var(--pk-shadow-md);
+  transform: translateX(2px);
+}
+html[data-theme="light"] body .org-page .tree-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 16px;
+  border: 0;
+  border-right: 1px solid var(--pk-line);
+  background: transparent;
+  color: var(--pk-ink-3);
+  cursor: pointer;
+}
+html[data-theme="light"] body .org-page .tree-toggle:hover { background: var(--pk-surface); }
+/* Leaf people (no reports) have no toggle: same column, minus the button. */
+html[data-theme="light"] body .org-page .tree-leading {
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 16px;
+  border: 0;
+  border-right: 1px solid var(--pk-line);
+  background: transparent !important;
+}
+html[data-theme="light"] body .org-page .dir-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pk-night);
+  color: var(--pk-accent);
+  font: 800 12px / 1 var(--pk-font);
+  letter-spacing: 0.02em;
+  flex: none;
+}
+html[data-theme="light"] body .org-page .tree-toggle-indicator {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink-2);
+  font: 700 13px / 1 var(--pk-font);
+}
+html[data-theme="light"] body .org-page .tree-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  background: transparent;
+  cursor: pointer;
+}
+html[data-theme="light"] body .org-page .tree-name { color: var(--pk-ink); font: 700 15px / 1.3 var(--pk-font); letter-spacing: -0.01em; }
+html[data-theme="light"] body .org-page .tree-meta { margin-top: 2px; color: var(--pk-ink-3); font: 500 13px / 1.4 var(--pk-font); }
+html[data-theme="light"] body .org-page .tree-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+html[data-theme="light"] body .org-page .tree-tags .tag {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: var(--pk-r-pill);
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink-2);
+  font: 700 11px / 1.1 var(--pk-font);
+  letter-spacing: 0.02em;
+}
+html[data-theme="light"] body .org-page .tree-tags .tag.level { background: var(--pk-night); color: var(--pk-night-ink); }
+html[data-theme="light"] body .org-page .tree-tags .tag.reports { background: var(--pk-accent-soft); color: #7a5d00; }
+
+/* Root of the tree: the charcoal hero node */
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node {
+  background: linear-gradient(160deg, #2b2a27, #3b3a36);
+  box-shadow: var(--pk-shadow-lg);
+}
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node :is(.tree-name) { color: var(--pk-night-ink); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node :is(.tree-meta) { color: var(--pk-night-ink-2); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .tree-toggle { border-color: var(--pk-night-line); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .tree-toggle:hover { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .dir-avatar { background: var(--pk-accent); color: var(--pk-ink); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .tree-toggle-indicator { background: rgba(255, 255, 255, 0.1); color: var(--pk-night-ink); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .tag { background: rgba(255, 255, 255, 0.1); color: var(--pk-night-ink); }
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .tag.level,
+html[data-theme="light"] body .org-page .org-tree-content > .org-tree-list > li > .tree-node .tag.reports { background: var(--pk-accent); color: var(--pk-ink); }
+
+/* Profile dialog */
+html[data-theme="light"] body .org-dialog-backdrop {
+  background: rgba(31, 30, 27, 0.42) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+html[data-theme="light"] body .org-dialog {
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: var(--pk-r-xl) !important;
+  background: var(--pk-surface) !important;
+  font-family: var(--pk-font);
+  box-shadow: 0 40px 80px -30px rgba(31, 30, 27, 0.45) !important;
+  animation: pk-pop 240ms var(--pk-ease) backwards;
+}
+
+html[data-theme="light"] body .org-dialog .dir-avatar { width: 48px; height: 48px; font-size: 14px; }
+html[data-theme="light"] body .org-dialog .field {
+  padding: 12px 14px;
+  border: 0 !important;
+  border-radius: var(--pk-r-md) !important;
+  background: #fff !important;
+  box-shadow: var(--pk-shadow-sm);
+}
+html[data-theme="light"] body .org-dialog .field .label {
+  color: var(--pk-ink-3);
+  font: 700 10.5px / 1.2 var(--pk-font);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html[data-theme="light"] body .org-dialog .field .value { margin-top: 4px; color: var(--pk-ink); font: 600 14px / 1.4 var(--pk-font); }
+html[data-theme="light"] body .org-dialog .ancestry-link {
+  padding: 3px 10px;
+  border: 0 !important;
+  border-radius: var(--pk-r-pill) !important;
+  background: var(--pk-surface-sunken) !important;
+  color: var(--pk-ink-2) !important;
+  font: 600 12px / 1.3 var(--pk-font);
+  text-decoration: none;
+  cursor: pointer;
+}
+html[data-theme="light"] body .org-dialog .ancestry-link:hover { background: var(--pk-accent-soft) !important; color: var(--pk-ink) !important; }
+html[data-theme="light"] body .org-dialog .account-status {
+  padding: 4px 10px;
+  border-radius: var(--pk-r-pill);
+  font: 700 11.5px / 1 var(--pk-font);
+}
+html[data-theme="light"] body .org-dialog .account-status-active { background: var(--pk-success-soft) !important; color: var(--pk-success) !important; }
+html[data-theme="light"] body .org-dialog .action-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--pk-line-strong) !important;
+  border-radius: var(--pk-r-pill) !important;
+  background: #fff !important;
+  color: var(--pk-ink) !important;
+  font: 600 13px / 1 var(--pk-font);
+  cursor: pointer;
+  transition: border-color var(--pk-fast) var(--pk-ease), background-color var(--pk-fast) var(--pk-ease), color var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .org-dialog .action-btn:hover:not(:disabled) { border-color: var(--pk-ink) !important; }
+html[data-theme="light"] body .org-dialog .action-btn.danger { border-color: rgba(200, 64, 47, 0.3) !important; color: var(--pk-danger) !important; }
+html[data-theme="light"] body .org-dialog .action-btn.danger:hover:not(:disabled) { background: var(--pk-danger) !important; border-color: var(--pk-danger) !important; color: #fff !important; }
+html[data-theme="light"] body .org-dialog .org-profile-send-creds { background: var(--pk-accent) !important; border-color: transparent !important; font-weight: 700; }
+html[data-theme="light"] body .org-dialog .org-profile-send-creds:hover:not(:disabled) { background: var(--pk-accent-strong) !important; }
+
+@media (max-width: 700px) {
+  html[data-theme="light"] body .org-page .org-tree-view { padding: 16px !important; }
+  html[data-theme="light"] body .org-page .org-tree-list ul { margin-left: 12px; padding-left: 12px; }
+  html[data-theme="light"] body .org-page .tree-toggle { padding: 0 10px; }
+  html[data-theme="light"] body .app-shell .module-title-tenant { margin: 8px 0 0; }
+}

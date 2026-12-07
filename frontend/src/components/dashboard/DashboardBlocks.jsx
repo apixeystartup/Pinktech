@@ -304,19 +304,44 @@ export function HappeningCard({ series, activity }) {
     ...series.map((day) => day.submitted),
     ...series.map((day) => day.tenants),
   );
+  const weekSubmitted = series.reduce((sum, day) => sum + (day.submitted || 0), 0);
+  const weekTenants = series.reduce((sum, day) => sum + (day.tenants || 0), 0);
+  const quietWeek = weekSubmitted === 0 && weekTenants === 0;
 
   return (
     <>
-      <section className="wf-dash-card wf-happen">
-        <header className="wf-card-head">
-          <h2 className="wf-card-title">What&rsquo;s happening</h2>
-          <p className="wf-card-sub">A quick view of activity across your platform</p>
+      <section className={`wf-dash-card wf-happen${quietWeek ? " is-quiet" : ""}`}>
+        <header className="wf-card-head pk-happen-head">
+          <div>
+            <h2 className="wf-card-title">What&rsquo;s happening</h2>
+            <p className="wf-card-sub">Activity across your platform this week</p>
+          </div>
+          <dl className="pk-happen-totals">
+            <div>
+              <dt>Forms submitted</dt>
+              <dd>{weekSubmitted}</dd>
+            </div>
+            <div>
+              <dt>New tenants</dt>
+              <dd>{weekTenants}</dd>
+            </div>
+          </dl>
         </header>
 
         <div className="wf-plot">
+          {quietWeek ? (
+            <p className="pk-happen-empty">
+              A quiet week so far. Submissions and new tenants will chart here as they arrive.
+            </p>
+          ) : null}
           <div className="wf-plot-area">
             {series.map((day) => (
-              <div className="wf-col" key={day.label}>
+              <div
+                className="wf-col"
+                key={day.label}
+                title={`${day.label}: ${day.submitted} submitted · ${day.tenants} new tenant${day.tenants === 1 ? "" : "s"}`}
+              >
+                {day.submitted ? <span className="pk-bar-value">{day.submitted}</span> : null}
                 <span
                   className="wf-bar wf-bar--sub"
                   style={{

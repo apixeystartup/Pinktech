@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import DynamicFormRenderer from "../components/schema-forms/DynamicFormRenderer";
 import { getPublicModule } from "../lib/schemaFormsPublic";
 import "../styles/schema-forms.css";
+import "../styles/pk-public.css";
 
 function PublicSchemaFormPage() {
   const { moduleId } = useParams();

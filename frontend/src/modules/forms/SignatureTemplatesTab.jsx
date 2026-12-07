@@ -654,7 +654,7 @@ export default function SignatureTemplatesTab({ org, onDesigningChange }) {
               <div className="signCard__body">
                 <div className="signCard__titleRow">
                   <h3 className="signCard__title" title={t.name || "Untitled"}>{t.name || "Untitled"}</h3>
-                  <span className="wfBadge">{t.document ? "Published" : "Draft"}</span>
+                  <span className={`wfBadge${t.document ? " wfBadge--live" : ""}`}>{t.document ? "Published" : "Draft"}</span>
                 </div>
                 <p className="signCard__meta">
                   {t.document ? t.document.name : "No agreement uploaded"}

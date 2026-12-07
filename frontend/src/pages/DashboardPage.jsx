@@ -1,4 +1,5 @@
 import "../styles/wf-dashboard.css";
+import "../styles/pk-dashboard.css";
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import useAuth from "../hooks/useAuth";

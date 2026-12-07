@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "../../../styles/wf-tenants.css";
+import "../../../styles/pk-admin.css";
 import api from "../../../lib/api";
 import { getErrorMessage } from "../../../lib/error";
 import ModulePage from "../../../components/common/ModulePage";

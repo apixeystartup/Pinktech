@@ -8,6 +8,7 @@ import {
   waitForSchemaFormSubmission,
 } from "../lib/schemaFormsPublic";
 import "../styles/schema-forms.css";
+import "../styles/pk-public.css";
 function PublicSchemaDispatchPage() {
   const { token } = useParams();
   const [payload, setPayload] = useState(null);

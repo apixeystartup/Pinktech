@@ -1,0 +1,190 @@
+/* ======================================================================== *
+ * Public pages (public forms, schema dispatch) — Pink design system.      *
+ * These pages are seen by doctors and customers, so they get the same      *
+ * warm ground and calm card as the sign-in page.                           *
+ * ======================================================================== */
+
+/* ------------------------------------------------ public schema forms */
+html[data-theme="light"] body .schema-forms.schema-forms--public {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(16px, 5vw, 64px) 16px;
+  background: var(--pk-ground-gradient) !important;
+  font-family: var(--pk-font);
+  color: var(--pk-ink);
+}
+html[data-theme="light"] body .schema-forms--public .schema-forms__public-card {
+  width: 100%;
+  max-width: 720px;
+  height: fit-content;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: var(--pk-r-2xl) !important;
+  background: rgba(251, 249, 244, 0.9) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--pk-shadow-lg) !important;
+  animation: pk-rise 520ms var(--pk-ease) backwards;
+}
+html[data-theme="light"] body .schema-forms--public .schema-forms__public-header {
+  margin: 0 0 24px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--pk-line);
+}
+html[data-theme="light"] body .schema-forms--public .schema-forms__public-header::before {
+  content: "P";
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--pk-accent);
+  color: var(--pk-ink);
+  font: 800 17px / 1 var(--pk-font);
+}
+html[data-theme="light"] body .schema-forms--public .schema-forms__public-header h1 {
+  margin: 0;
+  color: var(--pk-ink);
+  font: 600 clamp(28px, 3.4vw, 40px) / 1.1 var(--pk-font);
+  letter-spacing: -0.03em;
+}
+html[data-theme="light"] body .schema-forms--public .hint { margin: 8px 0 0; color: var(--pk-ink-3); font: 500 15px / 1.5 var(--pk-font); }
+
+/* Opening agreement: a stacked column, so the consent box and the
+   continue button can never overlap. */
+html[data-theme="light"] body .schema-forms--public .agreementCard {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 22px !important;
+  border: 0 !important;
+  border-radius: var(--pk-r-xl) !important;
+  background: #fff !important;
+  box-shadow: var(--pk-shadow-sm) !important;
+}
+html[data-theme="light"] body .schema-forms--public .agreementCard h2 { margin: 0; font: 700 18px / 1.3 var(--pk-font); }
+html[data-theme="light"] body .schema-forms--public .agreementText {
+  padding: 14px 16px;
+  border-radius: var(--pk-r-md);
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink-2);
+  font: 500 14.5px / 1.6 var(--pk-font);
+}
+html[data-theme="light"] body .schema-forms--public .signatureModeToggle {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 4px;
+  border: 0 !important;
+  border-radius: var(--pk-r-pill) !important;
+  background: var(--pk-surface-sunken) !important;
+}
+html[data-theme="light"] body .schema-forms--public .sigModeBtn {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0 !important;
+  border-radius: var(--pk-r-pill) !important;
+  background: transparent !important;
+  color: var(--pk-ink-2) !important;
+  font: 600 13px / 1 var(--pk-font);
+  cursor: pointer;
+}
+html[data-theme="light"] body .schema-forms--public .sigModeBtn.active { background: var(--pk-night) !important; color: var(--pk-night-ink) !important; }
+html[data-theme="light"] body .schema-forms--public label:not(.optionLabel) {
+  display: block;
+  margin: 4px 0 -6px;
+  color: var(--pk-ink-2);
+  font: 600 13px / 1.3 var(--pk-font);
+}
+html[data-theme="light"] body .schema-forms--public :is(.inputElevated, select, textarea) {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--pk-line-strong) !important;
+  border-radius: var(--pk-r-md) !important;
+  background: #fff !important;
+  color: var(--pk-ink);
+  font: 500 15px / 1.4 var(--pk-font);
+  box-shadow: none !important;
+}
+html[data-theme="light"] body .schema-forms--public textarea { padding: 12px 14px; }
+html[data-theme="light"] body .schema-forms--public .inputFile { padding: 10px 14px; }
+html[data-theme="light"] body .schema-forms--public :is(.inputElevated, select, textarea):focus {
+  outline: none;
+  border-color: var(--pk-ink) !important;
+  box-shadow: var(--pk-ring) !important;
+}
+html[data-theme="light"] body .schema-forms--public .optionLabel {
+  display: inline-flex !important;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  width: auto !important;
+  color: var(--pk-ink);
+  font: 600 14.5px / 1.3 var(--pk-font);
+  cursor: pointer;
+}
+html[data-theme="light"] body .schema-forms--public .optionLabel input {
+  width: 20px !important;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--pk-night);
+}
+html[data-theme="light"] body .schema-forms--public .optionPill {
+  padding: 10px 14px;
+  border: 1px solid var(--pk-line-strong);
+  border-radius: var(--pk-r-pill);
+  background: #fff;
+}
+html[data-theme="light"] body .schema-forms--public .optionGroup { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-theme="light"] body .schema-forms--public :is(.ioButton, .smallBtn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0 !important;
+  border-radius: var(--pk-r-pill) !important;
+  background: var(--pk-accent) !important;
+  color: var(--pk-ink) !important;
+  font: 700 14.5px / 1 var(--pk-font);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.07), 0 10px 24px -12px rgba(198, 150, 0, 0.7) !important;
+  cursor: pointer;
+  transition: background-color var(--pk-fast) var(--pk-ease), transform var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .schema-forms--public .ioButton:hover:not(:disabled) { background: var(--pk-accent-strong) !important; transform: translateY(-1px); }
+html[data-theme="light"] body .schema-forms--public .smallBtn {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--pk-line-strong) !important;
+  background: #fff !important;
+  font-size: 13px;
+  box-shadow: none !important;
+}
+html[data-theme="light"] body .schema-forms--public .formSurface { display: grid; gap: 16px; }
+html[data-theme="light"] body .schema-forms--public .reqDot { color: var(--pk-danger); }
+html[data-theme="light"] body .schema-forms--public .fieldError {
+  padding: 10px 14px;
+  border-radius: var(--pk-r-md);
+  background: var(--pk-danger-soft);
+  color: var(--pk-danger);
+  font: 600 13.5px / 1.5 var(--pk-font);
+}
+html[data-theme="light"] body .schema-forms--public .alert--success {
+  padding: 16px 18px;
+  border: 0;
+  border-radius: var(--pk-r-lg);
+  background: var(--pk-success-soft);
+  color: var(--pk-success);
+  font: 600 15px / 1.5 var(--pk-font);
+}
+@media (max-width: 560px) {
+  html[data-theme="light"] body .schema-forms--public .ioButton { align-self: stretch; }
+}
+

@@ -1,4 +1,5 @@
 import "../../../styles/wf-notifications.css";
+import "../../../styles/pk-inbox.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import api from "../../../lib/api";
 import ModulePage from "../../../components/common/ModulePage";
@@ -8,6 +9,7 @@ import useAuth from "../../../hooks/useAuth";
 
 /** Above this many people the composer gets a filter field (Screens 21/22 show none). */
 const FILTER_THRESHOLD = 8;
+const PAGE_SIZE = 10;
 
 function titleCase(value) {
   const text = String(value || "").trim().toLowerCase();
@@ -299,6 +301,12 @@ function NotificationsPage({ embedded = false }) {
     [threadItems, currentUserId],
   );
 
+  // Long feeds pushed the activity log tens of thousands of pixels down the
+  // page, so the list starts with the newest few and grows on request.
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const visibleRows = rows.slice(0, visibleCount);
+  const hiddenCount = Math.max(0, rows.length - visibleRows.length);
+
   const showFilter = composeUsers.length > FILTER_THRESHOLD;
 
   const content = (
@@ -483,7 +491,7 @@ function NotificationsPage({ embedded = false }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map(({ row, party, subject, status, sent, attachment, message }) => (
+                  {visibleRows.map(({ row, party, subject, status, sent, attachment, message }) => (
                     <tr key={row._id}>
                       <td>{party}</td>
                       <td className="notifw-cell-subject">{subject}</td>
@@ -508,7 +516,7 @@ function NotificationsPage({ embedded = false }) {
                           ) : (
                             <span>{attachment.name}</span>
                           )
-                        ) : (
+                        ) : attachment.formHref ? null : (
                           <span className="notifw-muted">—</span>
                         )}
                         {attachment.formHref ? (
@@ -518,7 +526,7 @@ function NotificationsPage({ embedded = false }) {
                         ) : null}
                       </td>
                       <td>
-                        <span className="notifw-pill">{status}</span>
+                        <span className="notifw-pill" data-status={String(status || "").toLowerCase()}>{status}</span>
                       </td>
                       <td className="notifw-cell-sent">{sent}</td>
                     </tr>
@@ -528,11 +536,11 @@ function NotificationsPage({ embedded = false }) {
             </div>
 
             <div className="notifw-cards notifw-only-mob">
-              {rows.map(({ row, isSent, party, subject, status, attachment, message }) => (
+              {visibleRows.map(({ row, isSent, party, subject, status, attachment, message }) => (
                 <article key={row._id} className="notifw-card">
                   <div className="notifw-card__top">
                     <span className="notifw-kind">{isSent ? "Activity" : "Inbox"}</span>
-                    <span className="notifw-card__status">{status}</span>
+                    <span className="notifw-card__status" data-status={String(status || "").toLowerCase()}>{status}</span>
                   </div>
                   <p className="notifw-card__who">{party}</p>
                   <h3 className="notifw-card__subject">{subject}</h3>
@@ -566,6 +574,28 @@ function NotificationsPage({ embedded = false }) {
                 </article>
               ))}
             </div>
+
+            {hiddenCount > 0 || visibleCount > PAGE_SIZE ? (
+              <div className="notifw-more">
+                <span className="notifw-more__count">
+                  Showing {visibleRows.length} of {rows.length}
+                </span>
+                {hiddenCount > 0 ? (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  >
+                    Show {Math.min(PAGE_SIZE, hiddenCount)} more
+                  </button>
+                ) : null}
+                {visibleCount > PAGE_SIZE ? (
+                  <button type="button" className="btn-secondary" onClick={() => setVisibleCount(PAGE_SIZE)}>
+                    Show fewer
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </>
         )}
         {selectedMessage ? (

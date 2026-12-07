@@ -1,0 +1,338 @@
+/* ======================================================================== *
+ * Inbox & activity — Pink design system layer (after wf-notifications.css).*
+ * ======================================================================== */
+
+/* Page title: same scale as every other page, no rule underneath. */
+html[data-theme="light"] body .app-shell .module-page:has(.notifw-page) > .module-header {
+  margin-bottom: 28px;
+  padding-bottom: 0;
+  border: 0;
+}
+html[data-theme="light"] body .app-shell .module-page:has(.notifw-page) > .module-header h1 {
+  font: 600 clamp(30px, 3.4vw, 46px) / 1.06 var(--pk-font);
+  letter-spacing: -0.035em;
+}
+
+html[data-theme="light"] body .app-shell .module-page .notifw-page {
+  display: grid;
+  gap: 28px;
+  font-family: var(--pk-font);
+}
+
+/* ---------------------------------------------------------- composer */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose {
+  position: relative;
+  padding: 28px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--pk-r-xl);
+  background: linear-gradient(165deg, #2b2a27 0%, #34332f 100%);
+  color: var(--pk-night-ink);
+  box-shadow: var(--pk-shadow-lg);
+  animation: pk-rise 480ms var(--pk-ease) backwards;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose::after {
+  content: "";
+  position: absolute;
+  right: -10%;
+  bottom: -60%;
+  width: 55%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(255, 217, 90, 0.14), transparent);
+  pointer-events: none;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose__head { margin-bottom: 20px; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose__title {
+  margin: 0;
+  color: var(--pk-night-ink);
+  font: 600 22px / 1.2 var(--pk-font);
+  letter-spacing: -0.02em;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose__sub { margin: 6px 0 0; color: var(--pk-night-ink-2); font: 500 14px / 1.5 var(--pk-font); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-form { position: relative; z-index: 1; display: grid; gap: 16px; }
+/* The composer is a dark card: its text and fields must stay light even
+   where the global light-theme field/label rules are more specific. */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose :is(.notifw-compose__title, h2, h3) { color: var(--pk-night-ink) !important; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose :is(.notifw-label, label) { color: var(--pk-night-ink-2) !important; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose :is(.notifw-input, .notifw-textarea) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--pk-night-ink) !important;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose :is(.notifw-input, .notifw-textarea):focus {
+  border-color: var(--pk-accent) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--pk-night-ink-2);
+  font: 600 12.5px / 1.2 var(--pk-font);
+  letter-spacing: 0.02em;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-input, .notifw-textarea, .notifw-recipient-picker__trigger) {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--pk-r-md);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--pk-night-ink);
+  font: 500 14.5px / 1.4 var(--pk-font);
+  box-shadow: none;
+  transition: border-color var(--pk-fast) var(--pk-ease), background-color var(--pk-fast) var(--pk-ease), box-shadow var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-textarea { min-height: 120px; padding: 12px 16px; resize: vertical; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-recipient-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-input, .notifw-textarea, .notifw-recipient-picker__trigger):hover { border-color: rgba(255, 255, 255, 0.22); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-input, .notifw-textarea, .notifw-recipient-picker__trigger):focus,
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-recipient-picker.is-open .notifw-recipient-picker__trigger {
+  outline: none;
+  border-color: var(--pk-accent);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(255, 217, 90, 0.22);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-input, .notifw-textarea)::placeholder { color: rgba(251, 248, 241, 0.38); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-recipient-picker__chevron { color: var(--pk-night-ink-2); }
+
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pk-night-line);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--pk-r-pill);
+  font: 700 13.5px / 1 var(--pk-font);
+  cursor: pointer;
+  transition: background-color var(--pk-fast) var(--pk-ease), transform var(--pk-fast) var(--pk-ease), opacity var(--pk-fast) var(--pk-ease);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn--primary { background: var(--pk-accent); color: var(--pk-ink); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn--primary:hover:not(:disabled) { background: var(--pk-accent-strong); transform: translateY(-1px); }
+/* Disabled send reads as "not ready yet", not as broken. */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn--primary:disabled {
+  background: rgba(255, 217, 90, 0.22);
+  color: rgba(251, 248, 241, 0.55);
+  opacity: 1;
+  cursor: not-allowed;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn--ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: var(--pk-night-ink);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn--ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+
+/* --------------------------------------------------------- feed sections */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-section > h2,
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-section h2 {
+  margin: 0 0 16px;
+  color: var(--pk-ink);
+  font: 600 22px / 1.2 var(--pk-font);
+  letter-spacing: -0.02em;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-panel {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-xl);
+  background: rgba(251, 249, 244, 0.9);
+  box-shadow: var(--pk-shadow-md);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-table { width: 100%; border-collapse: collapse; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-table tbody td { padding: 16px; font-size: 13.5px; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-cell-subject { color: var(--pk-ink); font-weight: 600; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-cell-sent { color: var(--pk-ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-muted { color: var(--pk-ink-4); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-message-link {
+  padding: 6px 12px;
+  border: 1px solid var(--pk-line-strong);
+  border-radius: var(--pk-r-pill);
+  background: #fff;
+  color: var(--pk-ink);
+  font: 600 12.5px / 1 var(--pk-font);
+  text-decoration: none;
+  cursor: pointer;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-message-link:hover { border-color: var(--pk-ink); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-cell-attachment a, .notifw-form-link) {
+  color: var(--pk-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pk-accent-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-form-link { display: inline-block; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-cell-attachment > * + .notifw-form-link { margin-left: 10px; }
+
+/* Status pills */
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-pill, .notifw-card__status) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--pk-r-pill);
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink-2);
+  font: 700 11px / 1 var(--pk-font);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-pill, .notifw-card__status)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-pill, .notifw-card__status):is([data-status="sent"], [data-status="delivered"], [data-status="read"]) {
+  background: var(--pk-success-soft);
+  color: var(--pk-success);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-pill, .notifw-card__status):is([data-status="unread"], [data-status="new"], [data-status="pending"], [data-status="queued"]) {
+  background: var(--pk-accent-soft);
+  color: #7a5d00;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page :is(.notifw-pill, .notifw-card__status):is([data-status="failed"], [data-status="error"]) {
+  background: var(--pk-danger-soft);
+  color: var(--pk-danger);
+}
+
+/* "Show more" pager under the feed */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-more__count {
+  margin-right: 6px;
+  color: var(--pk-ink-3);
+  font: 600 13px / 1 var(--pk-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phone cards */
+/* The card list is the phone layout only: on desktop the table shows. */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-cards { display: none; gap: 12px; }
+@media (max-width: 860px) {
+  html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-cards { display: grid; }
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-card {
+  padding: 16px 18px;
+  border: 0;
+  border-radius: var(--pk-r-lg);
+  background: #fff;
+  box-shadow: var(--pk-shadow-md);
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-kind {
+  padding: 4px 9px;
+  border-radius: var(--pk-r-pill);
+  background: var(--pk-night);
+  color: var(--pk-night-ink);
+  font: 700 10.5px / 1 var(--pk-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-card__who { margin: 12px 0 2px; color: var(--pk-ink-3); font: 600 12.5px / 1.3 var(--pk-font); }
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-card__subject { margin: 0; color: var(--pk-ink); font: 700 15px / 1.35 var(--pk-font); }
+
+@media (max-width: 700px) {
+  html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose { padding: 20px; border-radius: var(--pk-r-lg); }
+  html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-actions { flex-direction: column-reverse; align-items: stretch; }
+  html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-btn { justify-content: center; }
+}
+
+/* ------------------------------------------------ activity log (audit) */
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat-row { gap: 20px; }
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat {
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-xl);
+  background: rgba(251, 249, 244, 0.88);
+  box-shadow: var(--pk-shadow-md);
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat:first-child {
+  border-color: transparent;
+  background: linear-gradient(160deg, #2b2a27, #3b3a36);
+  color: var(--pk-night-ink);
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat p {
+  color: var(--pk-ink-3);
+  font: 700 11.5px / 1.2 var(--pk-font);
+  letter-spacing: 0.06em;
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat:first-child p { color: var(--pk-night-ink-2); }
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat strong {
+  color: var(--pk-ink);
+  font: 500 44px / 1 var(--pk-font);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-stat:first-child strong { color: var(--pk-night-ink); }
+
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-tabs {
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-pill);
+  background: rgba(251, 249, 244, 0.82);
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-tab {
+  border-radius: var(--pk-r-pill);
+  font-family: var(--pk-font);
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page :is(.audit-tab.is-active, .audit-tab--danger.is-active) {
+  background: var(--pk-night);
+  color: var(--pk-night-ink);
+}
+
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-status {
+  border: 0;
+  border-radius: var(--pk-r-pill);
+  font-family: var(--pk-font);
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-status--success { background: var(--pk-success-soft); color: var(--pk-success); }
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-status--error { background: var(--pk-danger-soft); color: var(--pk-danger); }
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-table-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--pk-r-xl);
+  background: rgba(251, 249, 244, 0.9);
+  box-shadow: var(--pk-shadow-md);
+}
+html[data-theme="light"] body .app-shell .content .module-page .audit-page .audit-tab.is-active .audit-tab__count {
+  background: var(--pk-accent);
+  color: var(--pk-ink);
+}
+
+/* The old phone layout paints the composer heading as a white card; inside
+   the dark composer it stays transparent with light text. */
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose .notifw-compose__head {
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] body .app-shell .module-page .notifw-page .notifw-compose .notifw-compose__sub { color: var(--pk-night-ink-2) !important; }
